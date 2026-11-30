@@ -1,0 +1,248 @@
+from pathlib import Path
+
+html = r'''<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101820">
+  <meta name="description" content="Deluxe Voiture helps customers in Benin and Côte d’Ivoire find vehicles in the United States and request export and shipping quotes.">
+  <title>Deluxe Voiture | Cars from the USA to Africa</title>
+  <style>
+    :root{--ink:#101820;--navy:#142536;--gold:#d7a94b;--gold2:#f0c66d;--paper:#f5f6f7;--muted:#687582;--white:#fff;--line:#e4e8eb;--green:#16845b;--shadow:0 18px 45px rgba(16,24,32,.12)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#fff;line-height:1.55}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}.container{width:min(1160px,92%);margin:auto}
+    .topbar{background:#0b1218;color:#dce3e8;font-size:.82rem;padding:8px 0}.topbar .container{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.04em}.brand-mark{height:42px;width:42px;border-radius:12px;background:var(--ink);color:var(--gold2);display:grid;place-items:center;font-size:1.3rem}.brand small{display:block;color:var(--muted);font-size:.64rem;letter-spacing:.18em;font-weight:700}.navlinks{display:flex;align-items:center;gap:27px;font-size:.93rem;font-weight:650}.navlinks a:hover{color:#a87519}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 19px;border:0;border-radius:9px;font-weight:800;transition:.2s}.btn-gold{background:var(--gold);color:#151a1e}.btn-gold:hover{background:var(--gold2);transform:translateY(-1px)}.btn-dark{background:var(--ink);color:#fff}.btn-outline{border:1px solid #ccd3d9;background:#fff;color:var(--ink)}.menu-btn{display:none;background:none;border:0;font-size:1.5rem}
+    .hero{background:linear-gradient(90deg,rgba(7,15,23,.92),rgba(7,15,23,.58)),url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2000&q=85') center/cover;min-height:590px;display:flex;align-items:center;color:#fff}.hero-content{max-width:700px;padding:82px 0}.eyebrow{color:var(--gold2);font-size:.78rem;font-weight:900;letter-spacing:.2em;text-transform:uppercase}.hero h1{font-size:clamp(2.65rem,6vw,5.1rem);line-height:1.04;letter-spacing:-.045em;margin:18px 0}.hero p{font-size:1.12rem;color:#d8e0e6;max-width:590px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.hero .btn-outline{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.55);color:#fff}.trustline{display:flex;gap:22px;flex-wrap:wrap;margin-top:38px;color:#e1e6e9;font-size:.88rem}.trustline span:before{content:"✓";color:var(--gold2);font-weight:900;margin-right:8px}
+    .quickbar{margin-top:-35px;position:relative;z-index:2}.quickgrid{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:24px}.quickitem{display:flex;gap:14px;align-items:center;padding:5px 22px;border-right:1px solid var(--line)}.quickitem:last-child{border:0}.quickicon{height:44px;width:44px;border-radius:12px;background:#fbf3e3;display:grid;place-items:center;font-size:1.25rem}.quickitem b{display:block}.quickitem small{color:var(--muted)}
+    section{padding:86px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}.section-head h2{font-size:clamp(1.9rem,4vw,2.7rem);letter-spacing:-.035em;margin:8px 0}.section-head p{margin:0;color:var(--muted);max-width:570px}.kicker{font-size:.75rem;color:#a87519;font-weight:900;letter-spacing:.17em;text-transform:uppercase}
+    .filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:10px;padding:15px;background:var(--paper);border-radius:12px;margin-bottom:25px}.field{width:100%;padding:12px 13px;border:1px solid #dce1e5;border-radius:8px;background:#fff;color:var(--ink);outline:none}.field:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(215,169,75,.15)}
+    .cars-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.car-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;transition:.22s}.car-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.car-image{height:205px;background:#e9edf0;position:relative;overflow:hidden}.car-image img{height:100%;width:100%;object-fit:cover;display:block}.tag{position:absolute;top:13px;left:13px;background:var(--gold);color:#191d20;padding:5px 9px;border-radius:5px;font-size:.7rem;font-weight:900;text-transform:uppercase}.car-body{padding:18px}.car-body h3{margin:0 0 5px;font-size:1.15rem}.car-sub{color:var(--muted);font-size:.85rem}.specs{display:flex;gap:12px;flex-wrap:wrap;color:#53606b;font-size:.8rem;margin:15px 0;padding:13px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.car-foot{display:flex;justify-content:space-between;align-items:center;gap:8px}.price-label{font-size:.7rem;color:var(--muted);display:block}.price{font-size:1rem;font-weight:900}.car-foot .btn{padding:9px 12px;font-size:.82rem}.demo-note{margin-top:15px;color:var(--muted);font-size:.8rem}
+    .shipping{background:var(--ink);color:#fff}.shipping .section-head p{color:#b9c4cd}.ports{display:grid;grid-template-columns:1fr 1fr;gap:22px}.port-card{border:1px solid #34414c;background:#172633;border-radius:15px;overflow:hidden}.port-card img{height:190px;width:100%;object-fit:cover;display:block}.port-info{padding:22px}.port-info h3{margin:0 0 5px;font-size:1.35rem}.port-info p{color:#bdc8d0;margin:0 0 14px}.port-pill{display:inline-block;border:1px solid #596875;border-radius:99px;padding:5px 11px;color:var(--gold2);font-size:.78rem;font-weight:750}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.step{padding:22px;border:1px solid var(--line);border-radius:13px}.step-num{height:36px;width:36px;border-radius:50%;background:#fbf3e3;color:#946514;display:grid;place-items:center;font-weight:900}.step h3{font-size:1.03rem;margin:15px 0 6px}.step p{font-size:.88rem;color:var(--muted);margin:0}
+    .quote-wrap{background:var(--paper)}.quote-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:45px;align-items:start}.quote-copy h2{font-size:2.5rem;line-height:1.1;letter-spacing:-.04em;margin:10px 0 16px}.quote-copy p{color:var(--muted)}.quote-benefits{list-style:none;padding:0;margin:22px 0}.quote-benefits li{margin:10px 0}.quote-benefits li:before{content:"✓";color:var(--green);font-weight:900;margin-right:10px}.form-card{background:#fff;padding:26px;border-radius:15px;box-shadow:0 8px 30px rgba(16,24,32,.06)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.form-group label{display:block;font-size:.82rem;font-weight:800;margin-bottom:6px}.form-group.full{grid-column:1/-1}.form-group textarea{min-height:100px;resize:vertical}.form-help{font-size:.78rem;color:var(--muted);margin:12px 0}.form-card .btn{width:100%;margin-top:8px}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}.about-photo{height:390px;border-radius:16px;overflow:hidden}.about-photo img{height:100%;width:100%;object-fit:cover}.about-copy h2{font-size:2.5rem;line-height:1.1;letter-spacing:-.04em}.about-copy p{color:var(--muted)}.contact-strip{background:#f9f2e4;border:1px solid #f0dfbb;border-radius:14px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:30px}.contact-strip p{margin:4px 0 0;color:#6d6557;font-size:.9rem}
+    footer{background:#0b1218;color:#e4e9ed;padding:55px 0 20px}.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:35px}.footer-brand p{color:#aeb9c2;max-width:360px}.footer-col h4{color:var(--gold2);margin:0 0 14px}.footer-col a,.footer-col p{display:block;color:#b8c2ca;margin:8px 0;font-size:.9rem}.copyright{border-top:1px solid #29343d;margin-top:35px;padding-top:18px;color:#87949e;font-size:.8rem;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    .modal{position:fixed;inset:0;background:rgba(4,10,15,.72);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}.modal.open{display:flex}.modal-card{background:#fff;border-radius:15px;max-width:650px;width:100%;max-height:90vh;overflow:auto;position:relative}.modal-close{position:absolute;right:13px;top:13px;border:0;background:#fff;border-radius:50%;height:36px;width:36px;font-size:1.2rem;z-index:1}.modal-card img{width:100%;height:260px;object-fit:cover}.modal-content{padding:24px}.modal-content p{color:var(--muted)}.empty{grid-column:1/-1;text-align:center;padding:40px;color:var(--muted);background:var(--paper);border-radius:12px}
+    .whatsapp{position:fixed;right:20px;bottom:20px;z-index:15;background:#1da968;color:#fff;border-radius:99px;padding:13px 17px;font-weight:850;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+    @media(max-width:850px){.navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;padding:20px 5%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.navlinks.show{display:flex}.menu-btn{display:block}.nav>.btn{display:none}.quickgrid{grid-template-columns:1fr;gap:12px}.quickitem{border-right:0;border-bottom:1px solid var(--line);padding:10px 4px}.quickitem:last-child{border:0}.filters{grid-template-columns:1fr 1fr}.filters input:first-child{grid-column:1/-1}.cars-grid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.quote-layout,.about-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.footer-brand{grid-column:1/-1}}
+    @media(max-width:560px){.hero{min-height:570px}.hero-content{padding:65px 0}.hero p{font-size:1rem}.section-head{display:block}.section-head .btn{margin-top:15px}.cars-grid,.ports,.steps{grid-template-columns:1fr}.filters{grid-template-columns:1fr}.filters input:first-child{grid-column:auto}.form-grid{grid-template-columns:1fr}.form-group.full{grid-column:auto}.contact-strip{align-items:flex-start;flex-direction:column}.footer-grid{grid-template-columns:1fr}.footer-brand{grid-column:auto}.about-photo{height:270px}.whatsapp{right:12px;bottom:12px;font-size:.86rem}}
+  </style>
+</head>
+<body>
+  <!--
+    DELUXE VOITURE - GITHUB PAGES WEBSITE
+    Before publishing, edit the CONFIG object near the bottom:
+    1) WhatsApp number: international format, digits only (example: 15551234567)
+    2) Business email
+    3) Replace demo vehicle listings with your actual vehicles and photo URLs.
+    This static site does not process payments or book freight. It sends quote requests to WhatsApp/email.
+  -->
+  <div class="topbar"><div class="container"><span>USA vehicle sourcing & export assistance</span><span>Shipping destinations: Benin 🇧🇯 · Côte d’Ivoire 🇨🇮</span></div></div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home"><span class="brand-mark">DV</span><span>DELUXE VOITURE<small>USA · AFRICA AUTO EXPORT</small></span></a>
+      <nav class="navlinks" id="navlinks"><a href="#inventory">Inventory</a><a href="#shipping">Shipping</a><a href="#how">How It Works</a><a href="#about">About Us</a><a href="#quote">Get a Quote</a></nav>
+      <a class="btn btn-gold" href="#quote">Request a Quote</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container"><div class="hero-content">
+        <div class="eyebrow">Your vehicle. Your destination. Our assistance.</div>
+        <h1>Find Your Next Car.<br>Ship It to Africa.</h1>
+        <p>Discover vehicles sourced in the United States and get personalized export and shipping assistance to Benin Republic and Côte d’Ivoire.</p>
+        <div class="hero-actions"><a class="btn btn-gold" href="#inventory">Explore Vehicles <span>→</span></a><a class="btn btn-outline" href="#quote">Get a Shipping Quote</a></div>
+        <div class="trustline"><span>Vehicle sourcing assistance</span><span>Export quote support</span><span>Personalized service</span></div>
+      </div></div>
+    </section>
+
+    <div class="container quickbar"><div class="quickgrid">
+      <div class="quickitem"><div class="quickicon">🚘</div><div><b>Vehicle Selection</b><small>Explore a range of makes and models</small></div></div>
+      <div class="quickitem"><div class="quickicon">🚢</div><div><b>Export Assistance</b><small>Request a shipping and export quote</small></div></div>
+      <div class="quickitem"><div class="quickicon">🌍</div><div><b>West Africa Destinations</b><small>Cotonou and Abidjan ports</small></div></div>
+    </div></div>
+
+    <section id="inventory">
+      <div class="container">
+        <div class="section-head"><div><div class="kicker">Find your vehicle</div><h2>Explore Our Inventory</h2><p>Browse the sample vehicle catalog below. Contact us to confirm availability, condition, pricing, and export eligibility.</p></div><a class="btn btn-dark" href="#quote">Request a Vehicle</a></div>
+        <div class="filters">
+          <input class="field" id="searchInput" type="search" placeholder="Search make, model or keyword..." aria-label="Search vehicles">
+          <select class="field" id="typeFilter" aria-label="Filter by body type"><option value="">All body types</option><option>SUV</option><option>Sedan</option><option>Truck</option><option>Coupe</option><option>Van</option><option>Electric</option></select>
+          <select class="field" id="yearFilter" aria-label="Filter by year"><option value="">Any year</option></select>
+          <select class="field" id="sortFilter" aria-label="Sort vehicles"><option value="newest">Newest year</option><option value="oldest">Oldest year</option><option value="name">Make / model</option></select>
+          <button class="btn btn-dark" id="clearFilters">Reset</button>
+        </div>
+        <div class="cars-grid" id="carsGrid"></div>
+        <p class="demo-note">Important: Listings shown are sample/demo vehicles for website preview only, not confirmed stock. Replace them with vehicles you actually have available before advertising the site.</p>
+      </div>
+    </section>
+
+    <section class="shipping" id="shipping">
+      <div class="container">
+        <div class="section-head"><div><div class="kicker">USA to West Africa</div><h2>Shipping Destinations</h2><p>Tell us which destination you prefer. We’ll review your vehicle request and help you obtain a shipping quote to the destination port.</p></div></div>
+        <div class="ports">
+          <article class="port-card"><img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1000&q=80" alt="Cotonou city view" loading="lazy"><div class="port-info"><h3>Benin Republic</h3><p>Destination port: Port of Cotonou</p><span class="port-pill">Cotonou · Benin</span></div></article>
+          <article class="port-card"><img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1000&q=80" alt="Abidjan city view" loading="lazy"><div class="port-info"><h3>Côte d’Ivoire (Ivory Coast)</h3><p>Destination port: Port of Abidjan</p><span class="port-pill">Abidjan · Côte d’Ivoire</span></div></article>
+        </div>
+        <p style="color:#b9c4cd;font-size:.82rem;margin-top:18px">Shipping availability, costs, transit times, customs duties, taxes, and vehicle import rules vary. All details must be confirmed for the specific vehicle and shipment before purchase.</p>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="container"><div class="section-head"><div><div class="kicker">Simple process</div><h2>How It Works</h2><p>From choosing a vehicle to arranging its journey, we help you understand the next steps.</p></div></div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><h3>Choose a Vehicle</h3><p>Browse the catalog or tell us the make, model, year, and budget you have in mind.</p></div>
+          <div class="step"><div class="step-num">2</div><h3>Request Your Quote</h3><p>Share your destination country and vehicle details so we can prepare a purchase and shipping estimate.</p></div>
+          <div class="step"><div class="step-num">3</div><h3>Confirm the Details</h3><p>Review vehicle condition, title, total costs, export requirements, and shipping arrangements before committing.</p></div>
+          <div class="step"><div class="step-num">4</div><h3>Shipping Coordination</h3><p>Coordinate the agreed shipment to Cotonou or Abidjan and receive the confirmed shipping documents and updates.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-wrap" id="quote">
+      <div class="container quote-layout">
+        <div class="quote-copy"><div class="kicker">Let's get started</div><h2>Request a Vehicle & Shipping Quote</h2><p>Tell us what you are looking for. We’ll use the information to follow up about vehicle availability, pricing, and shipping options.</p><ul class="quote-benefits"><li>Ask about a listed vehicle</li><li>Request help finding a specific car</li><li>Choose Cotonou or Abidjan as your destination port</li><li>Discuss shipping and export requirements</li></ul><p><strong>Prefer WhatsApp?</strong><br>Send your request directly to our team using the WhatsApp button.</p></div>
+        <form class="form-card" id="quoteForm">
+          <div class="form-grid">
+            <div class="form-group"><label for="customerName">Full name *</label><input class="field" id="customerName" name="name" required placeholder="Your name"></div>
+            <div class="form-group"><label for="customerEmail">Email address *</label><input class="field" id="customerEmail" name="email" type="email" required placeholder="you@example.com"></div>
+            <div class="form-group"><label for="customerPhone">WhatsApp / Phone *</label><input class="field" id="customerPhone" name="phone" required placeholder="+229 / +225 ..."></div>
+            <div class="form-group"><label for="destination">Destination *</label><select class="field" id="destination" name="destination" required><option value="">Select country</option><option value="Benin Republic — Port of Cotonou">Benin Republic — Port of Cotonou</option><option value="Côte d’Ivoire — Port of Abidjan">Côte d’Ivoire — Port of Abidjan</option></select></div>
+            <div class="form-group"><label for="vehicle">Vehicle of interest</label><input class="field" id="vehicle" name="vehicle" placeholder="e.g. Toyota Highlander 2021"></div>
+            <div class="form-group"><label for="budget">Estimated budget (optional)</label><input class="field" id="budget" name="budget" placeholder="e.g. $15,000"></div>
+            <div class="form-group full"><label for="message">Additional details</label><textarea class="field" id="message" name="message" placeholder="Tell us your preferred make, model, year, condition, or any questions..."></textarea></div>
+          </div>
+          <p class="form-help">Submitting opens WhatsApp with your request. Your message is not stored on this website. Please do not include payment card or sensitive identity information.</p>
+          <button class="btn btn-gold" type="submit">Send Quote Request via WhatsApp →</button>
+          <div id="formStatus" class="form-help" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-photo"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=85" alt="Vehicle inspection and automotive service" loading="lazy"></div>
+        <div class="about-copy"><div class="kicker">About Deluxe Voiture</div><h2>Your connection to vehicles from the USA.</h2><p>Deluxe Voiture is being built to make it easier for customers in Benin Republic and Côte d’Ivoire to inquire about vehicles sourced in the United States and understand the export process.</p><p>Our focus is clear communication: vehicle details, availability, pricing, shipping options, and the documents customers should review before making a purchase.</p><div class="contact-strip"><div><strong>Looking for a specific vehicle?</strong><p>Tell us what you need and where it should go.</p></div><a class="btn btn-dark" href="#quote">Contact Us</a></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><a class="brand" href="#home"><span class="brand-mark">DV</span><span>DELUXE VOITURE<small>USA · AFRICA AUTO EXPORT</small></span></a><p>Vehicle sourcing and export quote assistance from the United States to Benin Republic and Côte d’Ivoire.</p></div>
+        <div class="footer-col"><h4>Explore</h4><a href="#inventory">Vehicle Inventory</a><a href="#shipping">Shipping Destinations</a><a href="#how">How It Works</a><a href="#about">About Us</a></div>
+        <div class="footer-col"><h4>Destinations</h4><p>🇧🇯 Port of Cotonou, Benin</p><p>🇨🇮 Port of Abidjan, Côte d’Ivoire</p><a href="#quote">Request a Quote</a></div>
+      </div>
+      <div class="copyright"><span>© <span id="yearNow"></span> Deluxe Voiture. All rights reserved.</span><span>Vehicle availability and shipping terms are subject to confirmation.</span></div>
+    </div>
+  </footer>
+
+  <a class="whatsapp" id="whatsappFloat" href="#" target="_blank" rel="noopener">☏ Chat on WhatsApp</a>
+
+  <div class="modal" id="carModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card"><button class="modal-close" id="modalClose" aria-label="Close">×</button><img id="modalImage" src="" alt=""><div class="modal-content"><div class="kicker">Vehicle details</div><h2 id="modalTitle"></h2><div id="modalSpecs"></div><p id="modalDescription"></p><p><strong>Price:</strong> Contact us for current price and availability.</p><button class="btn btn-gold" id="modalQuote">Request a Quote for This Vehicle →</button></div></div>
+  </div>
+
+  <script>
+    // ===================== BUSINESS SETTINGS =====================
+    // Replace these values before launch. WhatsApp must include country code,
+    // with digits only: no +, spaces, or dashes.
+    const CONFIG = {
+      businessName: "Deluxe Voiture",
+      whatsappNumber: "15551234567", // REPLACE with your real WhatsApp number
+      businessEmail: "hello@deluxevoiture.com" // REPLACE if you use another email
+    };
+
+    // ===================== VEHICLE CATALOG =====================
+    // These are DEMO listings and sample photos, not real stock.
+    // Replace, remove, or add vehicles here. Use image URLs you have permission to use.
+    // price is intentionally omitted so the site does not advertise invented prices.
+    const vehicles = [
+      {id:1,year:2022,make:"Toyota",model:"Camry",type:"Sedan",mileage:"Demo listing",fuel:"Gasoline",transmission:"Automatic",image:"https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1000&q=85",description:"Sample catalog entry. Replace this with the actual vehicle's condition, trim, title status, mileage, and other verified details."},
+      {id:2,year:2021,make:"Mercedes-Benz",model:"GLE",type:"SUV",mileage:"Demo listing",fuel:"Gasoline",transmission:"Automatic",image:"https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1000&q=85",description:"Sample catalog entry. Confirm vehicle availability, options, title status, and condition before publishing."},
+      {id:3,year:2023,make:"Honda",model:"Accord",type:"Sedan",mileage:"Demo listing",fuel:"Gasoline",transmission:"Automatic",image:"https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=1000&q=85",description:"Sample catalog entry. Add accurate mileage, trim, title status, condition, and current asking price when you have a real vehicle."},
+      {id:4,year:2020,make:"Ford",model:"F-150",type:"Truck",mileage:"Demo listing",fuel:"Gasoline",transmission:"Automatic",image:"https://images.unsplash.com/photo-1551830820-330a71b99659?auto=format&fit=crop&w=1000&q=85",description:"Sample catalog entry. Verify mechanical condition, accident history, title status, and export eligibility."},
+      {id:5,year:2022,make:"BMW",model:"X5",type:"SUV",mileage:"Demo listing",fuel:"Gasoline",transmission:"Automatic",image:"https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1000&q=85",description:"Sample catalog entry. Replace with real vehicle photos and verified specifications."},
+      {id:6,year:2021,make:"Tesla",model:"Model 3",type:"Electric",mileage:"Demo listing",fuel:"Electric",transmission:"Automatic",image:"https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=1000&q=85",description:"Sample catalog entry. Confirm battery condition, charging compatibility, title status, and destination import requirements."}
+    ];
+
+    const grid = document.getElementById("carsGrid");
+    const searchInput = document.getElementById("searchInput");
+    const typeFilter = document.getElementById("typeFilter");
+    const yearFilter = document.getElementById("yearFilter");
+    const sortFilter = document.getElementById("sortFilter");
+    const modal = document.getElementById("carModal");
+    let selectedVehicle = null;
+
+    function escapeHTML(value){return String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+    function whatsappLink(message){return "https://wa.me/"+CONFIG.whatsappNumber+"?text="+encodeURIComponent(message);}
+    function renderCars(){
+      let list = vehicles.filter(v => {
+        const term = searchInput.value.trim().toLowerCase();
+        const matchesTerm = !term || `${v.year} ${v.make} ${v.model} ${v.type}`.toLowerCase().includes(term);
+        const matchesType = !typeFilter.value || v.type === typeFilter.value;
+        const matchesYear = !yearFilter.value || String(v.year) === yearFilter.value;
+        return matchesTerm && matchesType && matchesYear;
+      });
+      if(sortFilter.value==="newest") list.sort((a,b)=>b.year-a.year);
+      if(sortFilter.value==="oldest") list.sort((a,b)=>a.year-b.year);
+      if(sortFilter.value==="name") list.sort((a,b)=>(a.make+" "+a.model).localeCompare(b.make+" "+b.model));
+      if(!list.length){grid.innerHTML='<div class="empty">No vehicles match your search. Try another filter or <a href="#quote"><strong>request a vehicle</strong></a>.</div>';return;}
+      grid.innerHTML = list.map(v=>`
+        <article class="car-card">
+          <div class="car-image"><img src="${escapeHTML(v.image)}" alt="${escapeHTML(v.year+" "+v.make+" "+v.model)}" loading="lazy"><span class="tag">Sample listing</span></div>
+          <div class="car-body"><h3>${escapeHTML(v.year+" "+v.make+" "+v.model)}</h3><div class="car-sub">${escapeHTML(v.type)} · ${escapeHTML(v.transmission)}</div>
+          <div class="specs"><span>📅 ${v.year}</span><span>⛽ ${escapeHTML(v.fuel)}</span><span>ℹ️ Demo details</span></div>
+          <div class="car-foot"><div><span class="price-label">PRICE & AVAILABILITY</span><span class="price">Request a quote</span></div><button class="btn btn-dark" onclick="openVehicle(${v.id})">View Details</button></div></div>
+        </article>`).join("");
+    }
+    function openVehicle(id){
+      selectedVehicle = vehicles.find(v=>v.id===id);
+      if(!selectedVehicle)return;
+      document.getElementById("modalImage").src=selectedVehicle.image;
+      document.getElementById("modalImage").alt=selectedVehicle.year+" "+selectedVehicle.make+" "+selectedVehicle.model;
+      document.getElementById("modalTitle").textContent=selectedVehicle.year+" "+selectedVehicle.make+" "+selectedVehicle.model;
+      document.getElementById("modalSpecs").textContent=selectedVehicle.type+" · "+selectedVehicle.fuel+" · "+selectedVehicle.transmission+" · "+selectedVehicle.mileage;
+      document.getElementById("modalDescription").textContent=selectedVehicle.description;
+      modal.classList.add("open");
+    }
+    window.openVehicle=openVehicle;
+    document.getElementById("modalClose").addEventListener("click",()=>modal.classList.remove("open"));
+    modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("open")});
+    document.getElementById("modalQuote").addEventListener("click",()=>{
+      if(!selectedVehicle)return;
+      document.getElementById("vehicle").value=selectedVehicle.year+" "+selectedVehicle.make+" "+selectedVehicle.model;
+      modal.classList.remove("open");
+      document.getElementById("quote").scrollIntoView({behavior:"smooth"});
+    });
+    [searchInput,typeFilter,yearFilter,sortFilter].forEach(el=>el.addEventListener("input",renderCars));
+    document.getElementById("clearFilters").addEventListener("click",()=>{searchInput.value="";typeFilter.value="";yearFilter.value="";sortFilter.value="newest";renderCars()});
+    [...new Set(vehicles.map(v=>v.year))].sort((a,b)=>b-a).forEach(y=>{const o=document.createElement("option");o.value=y;o.textContent=y;yearFilter.appendChild(o)});
+    document.getElementById("quoteForm").addEventListener("submit",e=>{
+      e.preventDefault();
+      const f=new FormData(e.currentTarget);
+      const message=[
+        "Hello "+CONFIG.businessName+", I would like a vehicle and shipping quote.",
+        "Name: "+f.get("name"),"Email: "+f.get("email"),"Phone/WhatsApp: "+f.get("phone"),
+        "Destination: "+f.get("destination"),"Vehicle: "+(f.get("vehicle")||"Not specified"),
+        "Budget: "+(f.get("budget")||"Not specified"),"Details: "+(f.get("message")||"None")
+      ].join("\n");
+      document.getElementById("formStatus").textContent="Opening WhatsApp with your request. Please review and press Send in WhatsApp.";
+      window.open(whatsappLink(message),"_blank","noopener");
+    });
+    document.getElementById("whatsappFloat").href=whatsappLink("Hello Deluxe Voiture, I would like to ask about buying a vehicle and shipping to Benin or Côte d’Ivoire.");
+    document.getElementById("yearNow").textContent=new Date().getFullYear();
+    document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("navlinks").classList.toggle("show"));
+    document.querySelectorAll("#navlinks a").forEach(a=>a.addEventListener("click",()=>document.getElementById("navlinks").classList.remove("show")));
+    renderCars();
+  </script>
+</body>
+</html>
+'''
+path = Path("/mnt/data/index.html")
+path.write_text(html, encoding="utf-8")
+print(f"Created {path} ({path.stat().st_size:,} bytes)")
